@@ -1,0 +1,40 @@
+ANJAN DIGITAL SERVICES — IMPLEMENTATION NOTES
+
+This change set contains the website update and a deployable Google Apps Script portal source package. Google account and deployment configuration are not included.
+
+WHAT CHANGED
+- Preserved the existing site pages, styles/scripts and all supplied PDF downloads.
+- Repositioned the homepage around a personal digital concierge experience.
+- Added a distinct visual identity, responsive layout and concierge feature section.
+- Added service-desk.html as the launch page for the Google Drive customer portal.
+- Added My Service Desk navigation across the existing pages.
+- Removed unverified homepage statistics and stale structured data containing a placeholder phone number and old email.
+
+IMPORTANT: PORTAL SOURCE IS IMPLEMENTED BUT NOT DEPLOYED
+The apps-script/ directory contains Google sign-in, private per-customer Drive folders, and authenticated upload/download code. The static launch button remains disabled until the Apps Script web app URL is configured. Google OAuth, Drive folder permissions, deployment, privacy review, and live account-isolation testing are still required.
+
+GOOGLE DRIVE IMPLEMENTATION
+1. The Apps Script web app runs as the business owner and requires Google sign-in for every file operation.
+2. Customer folders are created under a restricted Drive folder using a hash of the verified Google account ID; files are served through the app, not public links.
+3. Configure the OAuth client ID and private Drive folder ID as Apps Script properties, deploy the app, then set the deployed URL in assets/js/portal-config.js.
+
+STILL NEEDED BEFORE PRODUCTION
+- Existing questionnaire file/link was not present in the source archive, so no questions were invented or embedded.
+- Google OAuth client, restricted Drive folder ID, and Apps Script deployment URL must be configured and tested.
+- Review all service descriptions and any official government links before publication.
+- WhatsApp uses the temporary placeholder 123456789 as requested.
+- Test mobile navigation, Google sign-in, two-account folder isolation, upload/download behavior, accessibility, performance, and security before collecting real customer documents.
+
+
+SERVICE UPDATE (3 December 2026)
+- Added a dedicated Caste & OBC Certificates service card to the homepage and Services page.
+- Explicitly includes SC/ST and OBC caste certificate application assistance, including OBC Non-Creamy Layer (OBC-NCL), and eligible corrections/renewals.
+- Added a note that eligibility and issuance are determined by the competent government authority; Anjan Digital Services provides assistance only.
+
+
+CODE REVIEW FIXES APPLIED (v3 - 4 December 2026)
+- Fixed mobile navigation across all pages (added consistent header, menu toggle button, and script.js to every page; fixed nav#navbar .active toggle).
+- Fixed HTML errors in index.html (removed stray ".1" from <title>, closed unclosed header .container div, removed extra </section>, removed 700ms loader overlay).
+- Standardized contact email to care.anjandigital@hotmail.com and set phone/WhatsApp placeholder to 123456789 sitewide; removed dead placeholder social links.
+- The downloads catalogue exposes 95 unique guides once each. The 140 tracked PDFs include 45 byte-identical duplicate copies; five PUT-FILES-HERE markers remain in the downloads tree. The duplicate files were not deleted.
+- Removed unused 2.1 MB wallpaper image, removed render-blocking CSS @import, added rel="noopener noreferrer" to all external target="_blank" links, and cleaned unused JS code.

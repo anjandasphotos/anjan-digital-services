@@ -1,9 +1,197 @@
-document.addEventListener('DOMContentLoaded',()=>{
- const menu=document.getElementById('menuToggle'),nav=document.getElementById('mainNav');
- if(menu&&nav){menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation')});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}))}
- const lang=document.getElementById('languageToggle');
- if(lang){lang.addEventListener('click',()=>{const bn=document.body.classList.toggle('bengali');lang.textContent=bn?'English':'বাংলা';document.documentElement.lang=bn?'bn':'en';document.querySelectorAll('[data-en][data-bn]').forEach(el=>{el.textContent=bn?el.dataset.bn:el.dataset.en})})}
- const search=document.getElementById('downloadSearch'),cat=document.getElementById('downloadCategory'),list=document.getElementById('downloadList'),count=document.getElementById('downloadCount');
- if(search&&cat&&list){const items=[...list.querySelectorAll('[data-name]')];const filter=()=>{const q=search.value.trim().toLowerCase(),c=cat.value;let shown=0;items.forEach(el=>{const ok=(!q||el.dataset.name.includes(q))&&(c==='all'||el.dataset.category===c);el.hidden=!ok;if(ok)shown++});count.textContent=`Showing ${shown} of ${items.length} documents`;let empty=list.querySelector('.empty-state');if(!shown&&!empty){empty=document.createElement('div');empty.className='empty-state';empty.textContent='No matching documents. Try another search or category.';list.appendChild(empty)}else if(shown&&empty)empty.remove()};search.addEventListener('input',filter);cat.addEventListener('change',filter);filter()}
- const form=document.getElementById('whatsappEnquiry');if(form){form.addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(form),name=String(fd.get('name')||'').trim(),service=String(fd.get('service')||'').trim(),message=String(fd.get('message')||'').trim();if(!name||!service||!message)return;const text=`Hello Anjan Digital Services. My name is ${name}.\\nService: ${service}\\nEnquiry: ${message}\\nPlease let me know the next steps and applicable charges.`;window.open('https://wa.me/917003913348?text='+encodeURIComponent(text),'_blank','noopener')})}
+/* ==========================================
+   Anjan Digital Services
+   Main JavaScript (v3 - Cleaned & Fixed)
+   ========================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    /* ==========================
+       Scroll Reveal
+    ========================== */
+    const revealElements = document.querySelectorAll(
+        ".service-card, .process-card, .testimonial-card, .contact-card, .notice-box, .reveal"
+    );
+
+    function revealOnScroll() {
+        revealElements.forEach(el => {
+            const top = el.getBoundingClientRect().top;
+            if (top < window.innerHeight - 100) {
+                el.classList.add("active");
+            }
+        });
+    }
+
+    if (revealElements.length) {
+        window.addEventListener("scroll", revealOnScroll, { passive: true });
+        revealOnScroll();
+    }
+
+    /* ==========================
+       FAQ Accordion
+    ========================== */
+    document.querySelectorAll(".faq-question").forEach(button => {
+        button.addEventListener("click", () => {
+            const answer = button.nextElementSibling;
+            if (!answer) return;
+
+            document.querySelectorAll(".faq-answer").forEach(item => {
+                if (item !== answer) {
+                    item.style.display = "none";
+                }
+            });
+
+            answer.style.display =
+                answer.style.display === "block" ? "none" : "block";
+        });
+    });
+
+    /* ==========================
+       Mobile Menu
+    ========================== */
+    const menuToggle = document.getElementById("menuToggle");
+    const navbar = document.getElementById("navbar") || document.getElementById("mainNav");
+
+    if (menuToggle && navbar) {
+        const closeMenu = () => {
+            navbar.classList.remove("active");
+            document.body.classList.remove("menu-open");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Open navigation");
+        };
+
+        menuToggle.addEventListener("click", () => {
+            const isOpen = navbar.classList.toggle("active");
+            document.body.classList.toggle("menu-open", isOpen);
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+        });
+
+        navbar.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", closeMenu);
+        });
+
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape" && navbar.classList.contains("active")) {
+                closeMenu();
+            }
+        });
+    }
+
+    /* ==========================
+       English / Bengali Toggle
+    ========================== */
+    const languageToggle = document.getElementById("languageToggle");
+
+    if (languageToggle) {
+        const translatableElements = document.querySelectorAll("[data-en][data-bn]");
+        let isBengali = false;
+
+        languageToggle.addEventListener("click", () => {
+            isBengali = !isBengali;
+            document.documentElement.lang = isBengali ? "bn" : "en";
+
+            translatableElements.forEach(element => {
+                element.textContent = isBengali ? element.dataset.bn : element.dataset.en;
+            });
+
+            languageToggle.textContent = isBengali ? "English" : "বাংলা";
+            languageToggle.setAttribute("aria-label", isBengali ? "Switch to English" : "Switch to Bengali");
+        });
+    }
+
+    /* ==========================
+       Sticky Header
+    ========================== */
+    const header = document.querySelector("header");
+
+    function updateHeader() {
+        if (!header) return;
+        header.classList.toggle("scrolled", window.scrollY > 60);
+    }
+
+    if (header) {
+        window.addEventListener("scroll", updateHeader, { passive: true });
+        updateHeader();
+    }
+
+    /* ==========================
+       Scroll Progress Bar
+    ========================== */
+    const progressBar = document.getElementById("progress-bar");
+
+    if (progressBar) {
+        window.addEventListener("scroll", () => {
+            const scrollTop = window.scrollY;
+            const pageHeight =
+                document.documentElement.scrollHeight -
+                document.documentElement.clientHeight;
+            if (pageHeight > 0) {
+                progressBar.style.width = ((scrollTop / pageHeight) * 100) + "%";
+            }
+        }, { passive: true });
+    }
+
+    /* ==========================
+       Mouse Glow
+    ========================== */
+    const glow = document.getElementById("mouse-glow");
+
+    if (glow) {
+        document.addEventListener("mousemove", e => {
+            glow.style.left = e.clientX + "px";
+            glow.style.top = e.clientY + "px";
+        }, { passive: true });
+    }
+
+    /* ==========================
+       Download Search
+    ========================== */
+    const downloadSearch = document.getElementById("downloadSearch");
+    const downloadCategory = document.getElementById("downloadCategory");
+    const downloadResults = document.getElementById("downloadResults");
+    const downloadCards = Array.from(document.querySelectorAll(".download-service-card"));
+
+    if (downloadSearch && downloadCategory && downloadResults && downloadCards.length) {
+        const categories = downloadCards.map(card => card.querySelector("h2")?.textContent.trim() || "");
+        const totalDownloads = downloadCards.reduce(
+            (total, card) => total + card.querySelectorAll(".download-item").length,
+            0
+        );
+
+        categories.forEach(category => {
+            if (!category) return;
+            const option = document.createElement("option");
+            option.value = category;
+            option.textContent = category;
+            downloadCategory.append(option);
+        });
+
+        function filterDownloads() {
+            const query = downloadSearch.value.trim().toLocaleLowerCase();
+            const selectedCategory = downloadCategory.value;
+            let visibleDownloads = 0;
+
+            downloadCards.forEach(card => {
+                const heading = card.querySelector("h2")?.textContent.trim() || "";
+                const categoryMatches = !selectedCategory || heading === selectedCategory;
+                let cardDownloads = 0;
+
+                card.querySelectorAll(".download-item").forEach(item => {
+                    const matches = categoryMatches && item.textContent.toLocaleLowerCase().includes(query);
+                    item.hidden = !matches;
+                    if (matches) cardDownloads += 1;
+                });
+
+                card.hidden = cardDownloads === 0;
+                visibleDownloads += cardDownloads;
+            });
+
+            downloadResults.textContent = `Showing ${visibleDownloads} of ${totalDownloads} downloads`;
+        }
+
+        downloadSearch.addEventListener("input", filterDownloads);
+        downloadCategory.addEventListener("change", filterDownloads);
+        filterDownloads();
+    }
+
 });

@@ -1,0 +1,1 @@
+window.ADS_APPS_SCRIPT_URL = "";
