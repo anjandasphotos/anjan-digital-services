@@ -21,7 +21,7 @@ Static website for GitHub Pages. Open `index.html` in a browser for a basic loca
 
 ## Important
 - Temporary WhatsApp destination: `123456789` (`https://wa.me/123456789`). Replace it with the confirmed business number before production.
-- Public location is only `Kolkata, West Bengal, India`; no home address or map is included.
+- Public location is only `Kolkata`; no home address or map is included.
 - Phone calling is shown as “Coming Soon”.
 - The public site is static. The Google Drive customer portal is deployed separately as a Google Apps Script web app; see `apps-script/README.md`.
 - The portal sign-in launcher remains disabled until its deployed Apps Script `/exec` URL is added to `assets/js/portal-config.js`.
