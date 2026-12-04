@@ -11,15 +11,17 @@ This standalone Google Apps Script web app provides Google sign-in and private d
    - `GOOGLE_OAUTH_CLIENT_ID`: the OAuth Web client ID.
    - `PRIVATE_DRIVE_FOLDER_ID`: the ID of the restricted customer-files folder.
    - `ALLOWED_CUSTOMER_EMAILS`: comma-separated Google account emails approved for portal access.
+   - `PORTAL_ENABLED`: leave unset or set to `false` until setup and security checks pass.
 5. In **Project Settings**, enable the V8 runtime and use the manifest scopes from `appsscript.json`. Save the project, run `authorizeServices` once from the editor, and grant the requested Drive and external-request permissions as the business owner.
-6. Deploy as a web app with **Execute as: Me**. Set access to **Anyone** so customers can reach the sign-in screen; every file operation independently verifies a Google ID token with the configured client ID before accessing Drive.
-7. Copy the deployment URL ending in `/exec` into `assets/js/portal-config.js` as `window.ADS_APPS_SCRIPT_URL`. The public service-desk page enables its sign-in button only for a valid HTTPS Apps Script deployment URL.
-8. Add approved customer email addresses to `ALLOWED_CUSTOMER_EMAILS`. Test with two approved Google accounts and one unapproved account. Place separate test files in the approved accounts' private subfolders, confirm each sees only its own files, and verify the unapproved account cannot access the portal.
+6. Deploy as a web app with **Execute as: Me**. Set access to **Anyone** so customers can reach the sign-in screen; server actions still require a verified, allowlisted Google account and a true `PORTAL_ENABLED` property.
+7. For a controlled test, set `PORTAL_ENABLED` to `true`, allowlist two test accounts, and test with a third unapproved account. Place separate test files in the approved accounts' private subfolders, confirm each sees only its own files, and verify the unapproved account cannot access the portal.
+8. After the security review and account-isolation test pass, set the production allowlist and keep `PORTAL_ENABLED` as `true`. Copy the deployment URL ending in `/exec` into `assets/js/portal-config.js` as `window.ADS_APPS_SCRIPT_URL` only when ready to publish the sign-in link.
 
 ## Data handling
 
 - The app checks Google ID tokens server-side before each list, upload, or download operation. Tokens are held in page memory and are not written to local storage or Drive.
 - Apps Script validates sign-in through Google's `tokeninfo` endpoint and briefly caches verified identity claims. Google's guidance recommends API client libraries for production-grade token verification; this Apps Script approach is intended for a low-volume portal and should be load/security reviewed before broader use.
+- All server actions fail closed unless `PORTAL_ENABLED` is exactly `true`. Do not enable the portal or collect sensitive documents until the owner has reviewed the token-verification tradeoff and completed the account-isolation test.
 - The configured Drive folder and its parents must be private. The app refuses to operate if it detects broader link/domain sharing.
 - Only Google accounts listed in `ALLOWED_CUSTOMER_EMAILS` can access the portal. The verified email is stored in each restricted customer's Drive-folder description so staff can identify that folder.
 - Only PDF, JPG/JPEG, and PNG files up to 8 MB are accepted; each account is limited to 10 uploads per day. The daily rate limit uses Apps Script cache and is a best-effort abuse limit, not a billing/quota guarantee.

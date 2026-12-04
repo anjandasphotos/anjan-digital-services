@@ -84,10 +84,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (languageToggle) {
         const translatableElements = document.querySelectorAll("[data-en][data-bn]");
+        const languageStorageKey = "ads-language";
         let isBengali = false;
 
-        languageToggle.addEventListener("click", () => {
-            isBengali = !isBengali;
+        try {
+            isBengali = localStorage.getItem(languageStorageKey) === "bn";
+        } catch {
+            isBengali = false;
+        }
+
+        function applyLanguage() {
             document.documentElement.lang = isBengali ? "bn" : "en";
 
             translatableElements.forEach(element => {
@@ -95,7 +101,21 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
             languageToggle.textContent = isBengali ? "English" : "বাংলা";
-            languageToggle.setAttribute("aria-label", isBengali ? "Switch to English" : "Switch to Bengali");
+            const nextLanguage = isBengali ? "English" : "Bengali";
+            languageToggle.setAttribute("aria-label", `Switch translated labels to ${nextLanguage}`);
+            languageToggle.title = `Switch translated labels to ${nextLanguage}`;
+        }
+
+        applyLanguage();
+        languageToggle.addEventListener("click", () => {
+            isBengali = !isBengali;
+            applyLanguage();
+
+            try {
+                localStorage.setItem(languageStorageKey, isBengali ? "bn" : "en");
+            } catch {
+                // Language switching still works for the current page when storage is unavailable.
+            }
         });
     }
 
@@ -167,7 +187,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         function filterDownloads() {
-            const query = downloadSearch.value.trim().toLocaleLowerCase();
+            const query = downloadSearch.value.trim().toLowerCase();
             const selectedCategory = downloadCategory.value;
             let visibleDownloads = 0;
 
@@ -177,7 +197,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 let cardDownloads = 0;
 
                 card.querySelectorAll(".download-item").forEach(item => {
-                    const matches = categoryMatches && item.textContent.toLocaleLowerCase().includes(query);
+                    const searchableText = `${heading} ${item.textContent}`.toLowerCase();
+                    const matches = categoryMatches && searchableText.includes(query);
                     item.hidden = !matches;
                     if (matches) cardDownloads += 1;
                 });
@@ -186,7 +207,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 visibleDownloads += cardDownloads;
             });
 
-            downloadResults.textContent = `Showing ${visibleDownloads} of ${totalDownloads} downloads`;
+            downloadResults.textContent = visibleDownloads === 0
+                ? "No guides match your search."
+                : `Showing ${visibleDownloads} of ${totalDownloads} downloads`;
         }
 
         downloadSearch.addEventListener("input", filterDownloads);

@@ -13,6 +13,7 @@ function doGet() {
 }
 
 function getPublicConfig() {
+  requirePortalEnabled_();
   return { clientId: requiredProperty_("GOOGLE_OAUTH_CLIENT_ID") };
 }
 
@@ -111,6 +112,8 @@ function downloadDocument(idToken, fileId) {
 }
 
 function verifyIdentity_(idToken) {
+  requirePortalEnabled_();
+
   if (typeof idToken !== "string" || idToken.length < 100 || idToken.length > 5000) {
     throw new Error("Sign in with Google to continue.");
   }
@@ -288,4 +291,9 @@ function requiredProperty_(key) {
   const value = PropertiesService.getScriptProperties().getProperty(key);
   if (!value) throw new Error("The portal administrator has not completed setup.");
   return value.trim();
+}
+
+function requirePortalEnabled_() {
+  const enabled = PropertiesService.getScriptProperties().getProperty("PORTAL_ENABLED");
+  if (enabled !== "true") throw new Error("The customer portal is not enabled yet.");
 }

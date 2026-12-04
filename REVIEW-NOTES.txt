@@ -11,7 +11,7 @@ WHAT CHANGED
 - Removed unverified homepage statistics and stale structured data containing a placeholder phone number and old email.
 
 IMPORTANT: PORTAL SOURCE IS IMPLEMENTED BUT NOT DEPLOYED
-The apps-script/ directory contains Google sign-in, private per-customer Drive folders, and authenticated upload/download code. The static launch button remains disabled until the Apps Script web app URL is configured. Google OAuth, Drive folder permissions, deployment, privacy review, and live account-isolation testing are still required.
+The apps-script/ directory contains Google sign-in, private per-customer Drive folders, and authenticated upload/download code. The static launch button remains disabled until the Apps Script web app URL is configured, and server actions fail closed unless PORTAL_ENABLED is explicitly true. Google OAuth, Drive folder permissions, deployment, authentication review, and live account-isolation testing are still required.
 
 GOOGLE DRIVE IMPLEMENTATION
 1. The Apps Script web app runs as the business owner and requires Google sign-in for every file operation.

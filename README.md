@@ -24,6 +24,6 @@ Static website for GitHub Pages. Open `index.html` in a browser for a basic loca
 - Public location is only `Kolkata`; no home address or map is included.
 - Phone calling is shown as “Coming Soon”.
 - The public site is static. The Google Drive customer portal is deployed separately as a Google Apps Script web app; see `apps-script/README.md`.
-- The portal sign-in launcher remains disabled until its deployed Apps Script `/exec` URL is added to `assets/js/portal-config.js`.
+- The portal sign-in launcher remains disabled until its deployed Apps Script `/exec` URL is added to `assets/js/portal-config.js`; server actions also fail closed until `PORTAL_ENABLED` is set after security and account-isolation tests.
 - Review the Privacy Policy, Terms & Conditions and service descriptions against your actual business practices before publishing.
 - The downloads folder contains 140 PDFs, including 45 byte-identical duplicates. The catalogue exposes the 95 unique guides once each.
