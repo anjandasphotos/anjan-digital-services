@@ -376,3 +376,21 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 })();
+/* ==========================================================
+   9. Google Analytics 4 (GA4)
+   ========================================================== */
+(function initGoogleAnalytics() {
+  const GA_MEASUREMENT_ID = "G-9QBNNDKC1L"; // Replace with your G- Measurement ID
+  if (!GA_MEASUREMENT_ID || GA_MEASUREMENT_ID === "G-9QBNNDKC1L") return;
+
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`;
+  document.head.appendChild(s);
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag("js", new Date());
+  gtag("config", G-9QBNNDKC1L);
+})();
