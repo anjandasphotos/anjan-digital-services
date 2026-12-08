@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anjandasphotos.github.io/anjan-digital-services/sitemap.xml

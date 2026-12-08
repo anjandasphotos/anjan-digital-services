@@ -1,137 +1,187 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A private customer service desk concept for Anjan Digital Services. Manage enquiries, document requests and shared files.">
-<title>My Service Desk | Anjan Digital Services</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Request & Checklist Builder | Anjan Digital Services</title>
+  <meta name="description" content="Interactive no-login service readiness tool. Pick a service, tick off your documents, see turnaround times, and send your enquiry on WhatsApp or Email.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://anjandasphotos.github.io/anjan-digital-services/service-desk.html">
+  <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%230B132B"/><text x="50%25" y="54%25" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="26" fill="%23F59E0B">ADS</text></svg>'>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Anjan Digital Services">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Service Request & Checklist Builder | Anjan Digital Services">
+  <meta property="og:description" content="Interactive no-login service readiness tool. Pick a service, tick off your documents, see turnaround times, and send your enquiry on WhatsApp or Email.">
+  <meta property="og:url" content="https://anjandasphotos.github.io/anjan-digital-services/service-desk.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Service Request & Checklist Builder | Anjan Digital Services">
+  <meta name="twitter:description" content="Interactive no-login service readiness tool. Pick a service, tick off your documents, see turnaround times, and send your enquiry on WhatsApp or Email.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://anjandasphotos.github.io/anjan-digital-services/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Request Builder",
+      "item": "https://anjandasphotos.github.io/anjan-digital-services/service-desk.html"
+    }
+  ]
+}
+</script>
 </head>
-<body class="portal-body">
-<header class="portal-header">
-<a class="portal-brand" href="index.html">
-<span class="portal-brand-mark">A</span>
-<span>
-<b>ANJAN</b>
-<small>DIGITAL SERVICES</small>
-</span>
-</a>
-<nav>
-<a href="index.html">Home</a>
-<a href="about.html">About</a>
-<a href="services.html">Services</a>
-<a href="downloads.html">Downloads</a>
-<a href="customer-documents.html">Document Centre</a>
-<a href="contact.html">Contact</a>
-</nav>
-<a class="portal-help" href="https://wa.me/123456789" target="_blank" rel="noopener noreferrer">Need help? <b>WhatsApp ↗</b>
-</a>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <div class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></div>
+      <div class="brand-text">
+        <strong>Anjan</strong>
+        <span>Digital Services</span>
+      </div>
+    </a>
+    <nav class="nav-wrap" id="navWrap" aria-label="Primary Navigation">
+      <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="downloads.html">Checklists & PDFs</a></li>
+          <li><a href="service-desk.html" class="active">Request Builder</a></li>
+          <li><a href="customer-documents.html">Doc Prep Guide</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a class="nav-cta" href="https://wa.me/123456789?text=Hello%20Anjan%20Digital%20Services%2C%20I%20need%20assistance." target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp
+      </a>
+    </nav>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="navWrap">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </header>
-<main class="portal-shell">
-<section class="portal-welcome">
-<div>
-<span class="eyebrow">YOUR PRIVATE SERVICE SPACE</span>
-<h1>Welcome to your <em>Service Desk.</em>
-</h1>
-<p>A private, straightforward way to exchange documents with our team.</p>
-</div>
-<div class="portal-welcome-art">
-<div class="art-card art-back">YOUR DOCUMENTS <b>✓</b>
-</div>
-<div class="art-card art-front">
-<span>ANJAN</span>
-<strong>One step<br>at a time.</strong>
-<small>PERSONAL DIGITAL ASSISTANCE</small>
-</div>
-</div>
-</section>
-<div class="portal-preview-note">
-<b>Google sign-in required</b>
-<span>Continue to the secure customer portal to upload and retrieve documents stored in private Google Drive folders. Your documents are not shared through public links.</span>
-</div>
-<section class="portal-login-grid">
-<article class="portal-login-card">
-<div class="portal-card-icon">↗</div>
-<span class="eyebrow">CUSTOMER ACCESS</span>
-<h2>Private document desk</h2>
-<p>Sign in with the Google account registered with Anjan Digital Services to upload documents or retrieve files shared with you.</p>
-<button id="portalLaunch" class="portal-launch-button" type="button" disabled>Portal setup pending</button>
-<small id="portalLaunchStatus" role="status" aria-live="polite">The secure portal link will be enabled after Google Apps Script deployment is configured.</small>
-</article>
-<article class="portal-quick-card">
-<span class="eyebrow">QUICK ACCESS</span>
-<h2>What would you like to do?</h2>
-<a href="services.html">
-<span class="quick-icon purple">✦</span>
-<span>
-<b>Explore a service</b>
-<small>Find the assistance you need</small>
-</span>
-<i>↗</i>
-</a>
-<a href="downloads.html">
-<span class="quick-icon orange">▤</span>
-<span>
-<b>Download resources</b>
-<small>Check available guides and PDFs</small>
-</span>
-<i>↗</i>
-</a>
-<a href="contact.html">
-<span class="quick-icon teal">☏</span>
-<span>
-<b>Start an enquiry</b>
-<small>Talk to Anjan Digital Services</small>
-</span>
-<i>↗</i>
-</a>
-</article>
-</section>
-<section class="portal-how">
-<div>
-<span class="eyebrow">DESIGNED AROUND YOU</span>
-<h2>Private document exchange.</h2>
-</div>
-<div class="portal-steps">
-<div>
-<b>01</b>
-<h3>Sign in securely</h3>
-<p>Use your Google account to open your private document space.</p>
-</div>
-<div>
-<b>02</b>
-<h3>Upload documents</h3>
-<p>Send PDF, JPG, JPEG, or PNG files through the secure portal.</p>
-</div>
-<div>
-<b>03</b>
-<h3>Team review</h3>
-<p>Our team handles documents in a restricted business Drive folder.</p>
-</div>
-<div>
-<b>04</b>
-<h3>Retrieve files</h3>
-<p>Download documents placed in your private folder without public links.</p>
-</div>
-</div>
-</section>
-<section class="portal-privacy">
-<div> <span class="privacy-icon">♢</span>
-<div>
-<h3>Your documents deserve privacy.</h3>
-<p>Customer uploads must be stored privately, with access limited to authorised personnel and the relevant customer. Shared downloads will be separate from private intake files.</p>
-</div>
-</div>
-</section>
+<main id="main-content">
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Request Builder</span></div>
+      <h1>Service Request &amp; Document Checklist Builder</h1>
+      <p>No sign-up or login needed. Choose your service, tick the documents you already have, and send a ready-to-process enquiry in one click.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container tool-layout">
+      <div class="panel">
+        <span class="eyebrow">STEP 1 &amp; 2</span>
+        <h2 style="font-size:1.35rem;margin-bottom:16px;">Select Service &amp; Tick Documents</h2>
+        <div class="form-group">
+          <label for="builderService">Choose Service</label>
+          <select id="builderService" class="form-control"></select>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 14px;background:var(--primary-soft);border-radius:10px;margin-bottom:16px;">
+          <span style="font-size:0.88rem;font-weight:600;color:var(--primary-dark);">Typical Turnaround: <strong id="builderTurnaround">—</strong></span>
+          <a id="builderPdfLink" href="downloads.html" style="font-size:0.85rem;font-weight:700;">View PDF Guides &rarr;</a>
+        </div>
+        <p style="font-size:0.88rem;font-weight:600;color:var(--ink);margin-bottom:6px;">Document Readiness Checklist (saved in your browser):</p>
+        <div id="builderChecklist" class="checklist-box"></div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="builderName">Your Name (Optional)</label>
+            <input id="builderName" type="text" class="form-control" placeholder="e.g. Subhashis Roy">
+          </div>
+          <div class="form-group">
+            <label for="builderPhone">Mobile / WhatsApp (Optional)</label>
+            <input id="builderPhone" type="tel" class="form-control" placeholder="10-digit number">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="builderArea">Area / Locality (Optional)</label>
+          <input id="builderArea" type="text" class="form-control" placeholder="e.g. Shyambazar, Kolkata">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="builderNotes">Additional Notes (Optional)</label>
+          <textarea id="builderNotes" rows="2" class="form-control" placeholder="Any specific question, urgency, or correction detail..."></textarea>
+        </div>
+      </div>
+
+      <div class="panel">
+        <span class="eyebrow">STEP 3</span>
+        <h2 style="font-size:1.35rem;margin-bottom:10px;">Send Your Enquiry</h2>
+        <p style="color:var(--muted);font-size:0.92rem;">Review your auto-generated summary below and send it directly via WhatsApp or Email. Your checklist is stored only in your own browser.</p>
+        <div class="form-group">
+          <label for="builderMessagePreview">Enquiry Summary Preview</label>
+          <textarea id="builderMessagePreview" rows="10" class="form-control" readonly></textarea>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a id="builderWaBtn" class="btn btn-whatsapp" href="https://wa.me/123456789" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Send on WhatsApp</a>
+          <a id="builderMailBtn" class="btn btn-primary" href="mailto:care.anjandigital@hotmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Send via Email</a>
+          <button id="builderCopyBtn" type="button" class="btn btn-outline">Copy Summary</button>
+        </div>
+        <div class="notice-box" style="margin-top:20px;">
+          <h3><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Privacy First</h3>
+          <p>Do not paste Aadhaar numbers, PAN numbers, or passwords here. Share scanned documents only during your confirmed appointment or private intake.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
-<footer class="portal-footer">
-<a href="index.html">ANJAN DIGITAL SERVICES</a>
-<span>All Solutions Under One Roof · Kolkata</span>
-<span>© 2026</span>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>Anjan Digital Services</h3>
+        <p>Personal digital documentation, government application assistance, tax filing, and business registration support across Shyambazar, Kolkata &amp; West Bengal.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">All 20 Services</a></li>
+          <li><a href="downloads.html">95 Free PDF Checklists</a></li>
+          <li><a href="service-desk.html">Request &amp; Checklist Builder</a></li>
+          <li><a href="faq.html">FAQs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Policies &amp; Guides</h3>
+        <ul>
+          <li><a href="customer-documents.html">Document Prep Guide</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Kolkata &amp; West Bengal (By Appointment)</p>
+        <p><i class="fa-solid fa-phone" aria-hidden="true"></i> 123456789</p>
+        <p><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <a href="https://wa.me/123456789" target="_blank" rel="noopener noreferrer">WhatsApp: 123456789</a></p>
+        <p><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:care.anjandigital@hotmail.com">care.anjandigital@hotmail.com</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Anjan Digital Services. All Rights Reserved.</span>
+      <span>Independent Application &amp; Documentation Assistance — Final approvals rest with respective authorities.</span>
+    </div>
+  </div>
 </footer>
-<script src="assets/js/portal-config.js"></script>
-<script src="assets/js/portal-launch.js"></script>
+<a href="https://wa.me/123456789?text=Hello%20Anjan%20Digital%20Services%2C%20I%20need%20assistance." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+  <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+  <span>Chat on WhatsApp</span>
+</a>
+<script src="assets/js/script.js"></script>
 </body>
 </html>
