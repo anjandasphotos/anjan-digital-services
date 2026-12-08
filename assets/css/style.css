@@ -826,3 +826,202 @@ ul { margin: 0; padding: 0; list-style: none; }
   .whatsapp-float span { display: none; }
   .whatsapp-float { padding: 14px; border-radius: 50%; }
 }
+
+
+/* ==========================================================
+   Top Language Switcher Bar (English / Bengali / Hindi)
+   & Track Status Hub Enhancements
+   ========================================================== */
+.top-lang-bar {
+  background: var(--ink);
+  color: #CBD5E1;
+  font-size: 0.82rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.top-lang-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding: 6px 0;
+  flex-wrap: wrap;
+}
+.top-lang-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #CBD5E1;
+}
+.top-lang-note a {
+  color: var(--accent-bright);
+  font-weight: 600;
+}
+.lang-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.lang-label {
+  color: #94A3B8;
+  font-weight: 600;
+  margin-right: 2px;
+}
+.lang-btn {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #E2E8F0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  font-family: inherit;
+}
+.lang-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+.lang-btn.active {
+  background: var(--accent-bright);
+  border-color: var(--accent-bright);
+  color: var(--ink);
+  font-weight: 700;
+}
+@media (max-width: 680px) {
+  .top-lang-note { display: none; }
+  .top-lang-inner { justify-content: center; }
+}
+
+/* Tighten nav spacing slightly so 8 links fit cleanly on desktop */
+@media (min-width: 1081px) {
+  .nav-list a {
+    padding: 8px 9px;
+    font-size: 0.87rem;
+  }
+}
+@media (max-width: 1080px) {
+  .menu-toggle { display: inline-flex; }
+  .nav-cta { display: none; }
+  .nav-wrap {
+    position: fixed;
+    top: 74px;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+    padding: 16px 4%;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .nav-wrap.active { display: flex; }
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* Hide Google Translate default top bar & tooltips cleanly */
+.goog-te-banner-frame.skiptranslate,
+iframe.goog-te-banner-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+#goog-gt-tt,
+.goog-te-balloon-frame {
+  display: none !important;
+  visibility: hidden !important;
+}
+body {
+  top: 0 !important;
+  position: static !important;
+}
+#google_translate_element {
+  display: none !important;
+}
+
+/* Track Status Cards */
+.status-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.status-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.status-card-head .card-icon {
+  margin-bottom: 0;
+}
+.status-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+.status-hint {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.status-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.status-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff !important;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: background 0.18s ease, transform 0.15s ease;
+}
+.status-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+.status-btn.secondary {
+  background: var(--primary-soft);
+  color: var(--primary-dark) !important;
+  border: 1px solid #BFDBFE;
+}
+.status-btn.secondary:hover {
+  background: #DBEAFE;
+}
+.status-help-banner {
+  margin-top: 32px;
+  background: var(--teal-soft);
+  border: 1px solid #99F6E4;
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.status-help-banner h3 {
+  font-size: 1.1rem;
+  color: #115E59;
+  margin-bottom: 4px;
+}
+.status-help-banner p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #0F766E;
+}

@@ -266,3 +266,113 @@ document.addEventListener("DOMContentLoaded", () => {
     syncEmailHref();
   }
 });
+
+
+/* ==========================================================
+   8. Multi-Language Support (English / Bengali / Hindi)
+      Powered by Google Translate with persistent cookie
+   ========================================================== */
+(function initLanguageBar() {
+  function getCookie(name) {
+    const m = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+    return m ? decodeURIComponent(m[1]) : "";
+  }
+
+  function getActiveLang() {
+    const ck = getCookie("googtrans");
+    if (ck.endsWith("/bn")) return "bn";
+    if (ck.endsWith("/hi")) return "hi";
+    try {
+      const saved = localStorage.getItem("ads_lang");
+      if (saved === "bn" || saved === "hi") return saved;
+    } catch (_) {}
+    return "en";
+  }
+
+  function setTranslateCookie(lang) {
+    const val = lang === "en" ? "/en/en" : `/en/${lang}`;
+    const host = window.location.hostname;
+    document.cookie = `googtrans=${val}; path=/`;
+    if (host && host.includes(".")) {
+      document.cookie = `googtrans=${val}; path=/; domain=.${host}`;
+    }
+    try { localStorage.setItem("ads_lang", lang); } catch (_) {}
+  }
+
+  function applyLanguage(lang) {
+    setTranslateCookie(lang);
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+    });
+    const combo = document.querySelector(".goog-te-combo");
+    if (combo) {
+      combo.value = lang;
+      combo.dispatchEvent(new Event("change"));
+      if (lang === "en") {
+        setTimeout(() => window.location.reload(), 120);
+      }
+    } else {
+      window.location.reload();
+    }
+  }
+
+  window.googleTranslateElementInit = function () {
+    if (window.google && google.translate && google.translate.TranslateElement) {
+      new google.translate.TranslateElement({
+        pageLanguage: "en",
+        includedLanguages: "en,bn,hi",
+        autoDisplay: false
+      }, "google_translate_element");
+    }
+  };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const header = document.querySelector(".site-header");
+    if (header && !document.querySelector(".top-lang-bar")) {
+      const current = getActiveLang();
+      const bar = document.createElement("div");
+      bar.className = "top-lang-bar";
+      bar.innerHTML = `
+        <div class="container top-lang-inner">
+          <div class="top-lang-note">
+            <i class="fa-solid fa-compass" aria-hidden="true"></i>
+            <span>Looking for your application status? <a href="track-status.html">Open Status Hub &rarr;</a></span>
+          </div>
+          <div class="lang-controls notranslate" translate="no" role="group" aria-label="Language Switcher">
+            <span class="lang-label"><i class="fa-solid fa-language" aria-hidden="true"></i></span>
+            <button type="button" class="lang-btn ${current === "en" ? "active" : ""}" data-lang="en">English</button>
+            <button type="button" class="lang-btn ${current === "bn" ? "active" : ""}" data-lang="bn">বাংলা</button>
+            <button type="button" class="lang-btn ${current === "hi" ? "active" : ""}" data-lang="hi">हिन्दी</button>
+          </div>
+        </div>
+      `;
+      header.parentNode.insertBefore(bar, header);
+
+      bar.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const lang = btn.getAttribute("data-lang");
+          applyLanguage(lang);
+        });
+      });
+    }
+
+    if (!document.getElementById("google_translate_element")) {
+      const gtDiv = document.createElement("div");
+      gtDiv.id = "google_translate_element";
+      document.body.appendChild(gtDiv);
+    }
+
+    const active = getActiveLang();
+    if (active !== "en") {
+      setTranslateCookie(active);
+    }
+
+    if (!document.getElementById("google-translate-script")) {
+      const s = document.createElement("script");
+      s.id = "google-translate-script";
+      s.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+      s.async = true;
+      document.body.appendChild(s);
+    }
+  });
+})();
